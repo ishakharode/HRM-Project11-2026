@@ -19,12 +19,12 @@ public class DepartmentController {
     @Autowired
     private DepartmentService service;
 
-    @PostMapping
+    @PostMapping("/save")
     public Department createDepartment(@RequestBody Department department) {
         return service.saveDepartment(department);
     }
 
-    @GetMapping
+    @GetMapping("/id")
     public List<Department> getAllDepartments() {
         return service.getAllDepartments();
     }

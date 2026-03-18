@@ -1,33 +1,31 @@
 package com.demo.Entity;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
+
 @Entity
+@Table(name = "departments")
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Department {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
-	 @Column(unique = true)
-	private String DepartmentName;
-	 @Column(nullable=false)
-	private String departmentcode;
-	 private LocalDateTime createdAt;
 
-	    @PrePersist
-	    protected void onCreate() {
-	        this.createdAt = LocalDateTime.now();
-	    }
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "department_code", nullable = false, unique = true)
+    private String departmentCode;
+
+    @Column(name = "department_name", nullable = false)
+    private String departmentName;
+
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    public void onCreate() {
+        this.createdAt = LocalDateTime.now();
+    }
 }
